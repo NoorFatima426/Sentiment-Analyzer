@@ -1,4 +1,4 @@
-import "./App.css";
+
 
 function Result({ result, isLoading }) {
   if (isLoading) {
@@ -14,10 +14,10 @@ function Result({ result, isLoading }) {
   }
   let sentimentColor = result
     ? result.sentiment === "Positive"
-      ? "green"
+      ? "text-green-400"
       : result.sentiment === "Negative"
-        ? "red"
-        : "yellow"
+        ? "text-red-400"
+        : "text-yellow-400"
     : "";
   return (
     <div className="bg-slate-800 rounded-xl p-8 w-84 mt-6  text-center">

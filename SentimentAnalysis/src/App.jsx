@@ -3,9 +3,9 @@ import Result from "./Result.jsx";
 import { useState } from "react";
 
 function App() {
-  let [inputData, setInputData] = useState("");
-  let [isLoading, setIsLoading] = useState(false);
-  let [result, setResult] = useState(null);
+  const [inputData, setInputData] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [result, setResult] = useState(null);
   const getInput = (e) => {
     setInputData(e.target.value);
   };
@@ -52,7 +52,12 @@ function App() {
     } finally {
       setIsLoading(false);
     }
-    setTimeout(()=>{setResult("")},6000);
+    const timerRef = useRef(null);
+
+// Step 1 — Cancel the PREVIOUS timer if it exists
+if (timerRef.current) clearTimeout(timerRef.current);
+// Step 2 — Start a NEW timer and save its ID
+timerRef.current = setTimeout(() => { setResult("") }, 6000);
   };
   return (
     <div className="bg-amber-50 min-h-screen flex items-center justify-center overflow-hidden">
@@ -61,6 +66,7 @@ function App() {
           analyzeText={analyzeText}
           getInput={getInput}
           inputData={inputData}
+          isLoading={isLoading}
         />
         <Result result={result} isLoading={isLoading} />
       </div>

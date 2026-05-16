@@ -1,4 +1,4 @@
-function Input({ analyzeText, getInput, inputData }) {
+function Input({ analyzeText, getInput, inputData , isLoading }) {
   return (
     <div className="input-container">
       <h1 className="font-bold text-center text-4xl text-cyan-300 pb-10">
@@ -27,6 +27,7 @@ function Input({ analyzeText, getInput, inputData }) {
         <br />
         <button
           onClick={analyzeText}
+          disabled={isLoading}
           className="bg-blue-500 hover:bg-blue-600 border-2 border-solid rounded-sm text-white p-2.5"
         >
           Click to Analyze
